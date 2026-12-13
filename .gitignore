@@ -13,3 +13,6 @@ dist/
 Thumbs.db
 .idea/
 .vscode/
+
+# ZCode 站点部署暂存目录
+.zcode-site/

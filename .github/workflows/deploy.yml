@@ -32,7 +32,8 @@ jobs:
           # 项目站点部署在 https://<user>.github.io/<repo>/ 子路径；
           # 用户/组织站点（仓库名为 <user>.github.io）请在仓库变量中设置 BASE_PATH=/
           BASE_PATH: /${{ github.event.repository.name }}/
-      - uses: actions/configure-pages@v4
+      # 不使用 actions/configure-pages：仓库尚未开启 Pages（或 Source 不是 GitHub Actions）时，
+      # 该步骤会直接失败；deploy-pages 本身可以在首次部署时自动开启。
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

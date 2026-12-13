@@ -252,7 +252,7 @@ export function MusclePanel({ muscle, api }: { muscle: Muscle; api: PanelApi }) 
       <Section title="科学拉伸方案" index={4}>
         {muscle.stretch ? (
           <div className="space-y-3">
-            <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 text-sm">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-1.5 text-sm sm:gap-2">
               <div className="rounded-lg bg-raised p-3">
                 <div className="mb-1 text-xs font-semibold text-sky-600 dark:text-sky-300">缩短姿势</div>
                 <div className="text-ink">{muscle.stretch.shorten}</div>

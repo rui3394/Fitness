@@ -42,7 +42,7 @@ body {
 
 @layer components {
   .lb-btn {
-    @apply rounded-md border border-white/15 bg-white/10 px-2.5 py-1 text-white transition hover:bg-white/25;
+    @apply rounded-md border border-white/15 bg-white/10 px-3 py-1.5 text-white transition hover:bg-white/25;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-1.5 text-sm text-ink transition hover:border-zinc-400 active:scale-95;
@@ -76,7 +76,6 @@ body {
 .muscle-path {
   cursor: pointer;
   transition: fill-opacity 220ms ease, fill 220ms ease, stroke 220ms ease;
-  outline: none;
 }
 .muscle-path:focus-visible {
   stroke: var(--ink);
@@ -85,4 +84,16 @@ body {
 .hotspot-label {
   cursor: pointer;
   user-select: none;
+}
+
+/* 关闭浏览器默认焦点轮廓（会在整个分组外画出黑色大框），改用高亮圆点表示键盘焦点 */
+.muscle-path,
+.hotspot-label,
+.hotspot-label:focus,
+.hotspot-label:focus-visible {
+  outline: none !important;
+}
+.hotspot-label:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 0.45;
 }

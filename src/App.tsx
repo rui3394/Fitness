@@ -40,7 +40,7 @@ export default function App() {
   const init = useRef(initial()).current
   const [mode, setMode] = useState<Mode>(init.mode)
   const [layout, setLayout] = useState<Layout>((readStored('atlas-layout') as Layout) || 'single')
-  const [facing, setFacing] = useState<View>(() => (init.muscleId ? MUSCLE_VIEW[init.muscleId] : init.actionId ? bestView(ACTION_BY_ID[init.actionId].muscleIds) : 'front'))
+  const [facing, setFacing] = useState<View>(() => (init.muscleId ? MUSCLE_VIEW[init.muscleId] : init.actionId ? bestView(ACTION_BY_ID[init.actionId].muscleIds) : init.groupId ? bestView(GROUP_BY_ID[init.groupId].muscleIds) : 'front'))
   const [groupId, setGroupId] = useState<GroupId | null>(init.groupId)
   const [muscleId, setMuscleId] = useState<string | null>(init.muscleId)
   const [actionId, setActionId] = useState<string | null>(init.actionId)
@@ -209,8 +209,8 @@ export default function App() {
   return (
     <div className="flex min-h-full flex-col">
       {/* 顶栏 */}
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5">
+      <header className="z-30 lg:sticky lg:top-0 border-b border-line bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 sm:gap-x-4 sm:px-4 sm:py-2.5">
           <a className="flex items-center gap-2 font-bold text-ink" href="#" onClick={exitFocus}>
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#ff6b57] text-sm text-white">肌</span>
             <span className="hidden sm:inline">健身解剖与动作图谱</span>
@@ -245,9 +245,9 @@ export default function App() {
         </div>
       </header>
 
-      <div className="mx-auto grid w-full max-w-[1500px] flex-1 gap-4 px-4 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(360px,430px)]">
+      <div className="mx-auto grid w-full max-w-[1500px] flex-1 gap-3 px-3 py-3 sm:gap-4 sm:px-4 sm:py-4 lg:grid-cols-[minmax(0,1fr)_minmax(360px,430px)]">
         {/* 左：人体画布 */}
-        <div className="card flex min-h-[58vh] flex-col p-3 lg:sticky lg:top-[60px] lg:h-[calc(100vh-76px)] lg:min-h-0">
+        <div className="card flex min-h-[64vh] flex-col p-2.5 sm:p-3 lg:min-h-0 lg:sticky lg:top-[60px] lg:h-[calc(100vh-76px)] lg:min-h-0">
           <div className="mb-2 flex flex-wrap items-center gap-2">
             {layout === 'single' && (
               <div className="flex rounded-lg border border-line bg-raised p-0.5 text-sm" role="tablist" aria-label="视图">
@@ -260,7 +260,7 @@ export default function App() {
             )}
             {focusGroup && (
               <button className="btn" onClick={exitFocus}>
-                ‹ 返回全身视图 <span className="text-muted">Esc</span>
+                ‹ 返回全身视图 <span className="hidden text-muted sm:inline">Esc</span>
               </button>
             )}
             {mode === 'action' && actionId && (
@@ -273,7 +273,7 @@ export default function App() {
 
           <div className={`relative min-h-0 flex-1 ${layout === 'both' ? 'grid grid-cols-2 gap-2' : ''}`}>
             {shownViews.map((v) => (
-              <div key={v} className="relative h-[52vh] min-h-0 lg:h-full">
+              <div key={v} className="relative h-[58vh] min-h-0 sm:h-[52vh] lg:h-full">
                 {figure(v, 'absolute inset-0')}
                 {layout === 'both' && <div className="pointer-events-none absolute left-2 top-1 text-xs font-semibold text-muted">{VIEWS[v].label}</div>}
                 {layout === 'single' && tip && tipTitle && (
@@ -295,7 +295,7 @@ export default function App() {
                   key={id}
                   onClick={() => selectMuscle(id)}
                   aria-pressed={muscleId === id}
-                  className={`rounded-full border px-3 py-1 text-sm transition ${muscleId === id ? 'border-transparent font-semibold text-[#141517]' : 'border-line bg-raised text-ink hover:border-zinc-400'}`}
+                  className={`rounded-full border px-3.5 py-1.5 sm:px-3 sm:py-1 text-sm transition ${muscleId === id ? 'border-transparent font-semibold text-[#141517]' : 'border-line bg-raised text-ink hover:border-zinc-400'}`}
                   style={muscleId === id ? { background: GROUP_COLOR[focusGroup] } : undefined}
                 >
                   {MUSCLE_BY_ID[id].name.split('（')[0]}
