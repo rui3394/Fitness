@@ -12,12 +12,18 @@ export interface PanelApi {
   onOpenLightbox: (items: GalleryItem[], index: number) => void
   onExit: () => void
   onFlip: (view: View) => void
+  onOpenOverview: (kind: 'A' | 'B') => void
 }
 
 const ROLE_STYLE: Record<Role, string> = {
   主: 'bg-[#ff6b57] text-white',
   次: 'bg-amber-400 text-[#1c1b19]',
   辅: 'border border-line text-ink',
+}
+
+/** origin_note 里带的是工程文件路径，展示时换成自然语言 */
+function cleanNote(note?: string): string {
+  return (note ?? '').replace(/详见\s*\S+$/, '详见下方分区原图')
 }
 
 const ROLE_LABEL: Record<Role, string> = { 主: '主动肌', 次: '次动肌', 辅: '辅助' }
@@ -59,6 +65,12 @@ export function Footer() {
   )
 }
 
+/** 「肩（三角肌）」-> { main: '肩', sub: '三角肌' } */
+export function groupTitle(name: string): { main: string; sub: string } {
+  const m = name.match(/^(.+?)（(.+)）$/)
+  return m ? { main: m[1], sub: m[2].split('/').join(' / ') } : { main: name, sub: '' }
+}
+
 /* ---------- 一级：全身态 ---------- */
 export function WelcomePanel({ api }: { api: PanelApi }) {
   return (
@@ -72,8 +84,10 @@ export function WelcomePanel({ api }: { api: PanelApi }) {
           <button key={g.id} onClick={() => api.onSelectGroup(g.id)} className="card group flex items-center gap-3 p-3 text-left transition hover:border-zinc-400 hover:bg-raised">
             <span className="h-9 w-1.5 shrink-0 rounded-full" style={{ background: GROUP_COLOR[g.id] }} />
             <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold text-ink">{g.name}</span>
-              <span className="block text-xs text-muted">{g.muscleIds.length} 个亚肌群</span>
+              <span className="block truncate text-sm font-semibold text-ink">{groupTitle(g.name).main}</span>
+              <span className="block truncate text-xs text-muted">
+                {groupTitle(g.name).sub ? groupTitle(g.name).sub + ' · ' : ''}{g.muscleIds.length} 个亚肌群
+              </span>
             </span>
           </button>
         ))}
@@ -113,6 +127,7 @@ export function GroupPanel({ groupId, api }: { groupId: GroupId; api: PanelApi }
           <p className="text-sm text-muted">选择一个亚肌群查看详情</p>
         </div>
         <button className="btn" onClick={api.onExit}>返回全身</button>
+        <button className="btn" onClick={() => api.onOpenOverview('B')}>B 表总览图</button>
       </div>
       {ov && (
         <div className="card overflow-hidden">
@@ -192,7 +207,7 @@ export function MusclePanel({ muscle, api }: { muscle: Muscle; api: PanelApi }) 
           <div className="flex items-start gap-3 rounded-lg border border-dashed border-line bg-raised px-3 py-2.5 text-sm">
             <span className="text-base" aria-hidden="true">ℹ️</span>
             <div className="min-w-0 flex-1">
-              <p className="text-ink">{muscle.origin_note}</p>
+              <p className="text-ink">{cleanNote(muscle.origin_note)}</p>
               {(noteImage || muscle.overviewImage) && (
                 <button className="btn mt-2" onClick={() => open(noteImage || muscle.overviewImage)}>
                   查看分区原图
@@ -275,7 +290,7 @@ export function MusclePanel({ muscle, api }: { muscle: Muscle; api: PanelApi }) 
         )}
       </Section>
 
-      <Section title={`高清原图画廊（${gallery.length}）`}>
+      <Section title={`高清原图画廊（${gallery.length}）`} index={5}>
         {gallery.length ? (
           <div className="grid grid-cols-2 gap-2">
             {gallery.map((g) => (
@@ -294,12 +309,15 @@ export function MusclePanel({ muscle, api }: { muscle: Muscle; api: PanelApi }) 
 }
 
 /* ---------- A 表：按关节活动查肌肉 ---------- */
-export function ActionPanel({ actionId, facing, api }: { actionId: string | null; facing: View; api: PanelApi }) {
+export function ActionPanel({ actionId, facing, api, single }: { actionId: string | null; facing: View; api: PanelApi; single: boolean }) {
   const action = actionId ? JOINTS.flatMap((j) => j.actions).find((a) => a.id === actionId) ?? null : null
   return (
     <div className="animate-rise space-y-4">
       <div>
-        <h2 className="text-xl font-bold text-ink">按关节活动查肌肉</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-xl font-bold text-ink">按关节活动查肌肉</h2>
+          <button className="btn" onClick={() => api.onOpenOverview('A')}>A 表总览图</button>
+        </div>
         <p className="text-sm text-muted">选择一个关节活动，人体图会同步高亮全部参与肌群。</p>
       </div>
       {JOINTS.map((joint) => (
@@ -314,12 +332,12 @@ export function ActionPanel({ actionId, facing, api }: { actionId: string | null
           </div>
         </div>
       ))}
-      {action && <ActionDetail action={action} facing={facing} api={api} />}
+      {action && <ActionDetail action={action} facing={facing} api={api} single={single} />}
     </div>
   )
 }
 
-function ActionDetail({ action, facing, api }: { action: JointAction; facing: View; api: PanelApi }) {
+function ActionDetail({ action, facing, api, single }: { action: JointAction; facing: View; api: PanelApi; single: boolean }) {
   const img = toGalleryItem(action.image)
   const there = action.muscleIds.filter((id) => MUSCLE_VIEW[id] !== facing)
   return (
@@ -358,7 +376,8 @@ function ActionDetail({ action, facing, api }: { action: JointAction; facing: Vi
             )
           })}
         </ul>
-        {there.length > 0 && (
+        {/* 双面并排时两面都已显示，无需提示切换 */}
+        {single && there.length > 0 && (
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-line px-3 py-2 text-xs text-muted">
             <span>
               另有 {there.length} 块参与肌肉在{VIEWS[there.length ? MUSCLE_VIEW[there[0]] : facing].label}视图：

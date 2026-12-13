@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface Props {
   src: string
@@ -12,7 +12,16 @@ interface Props {
 /** 懒加载图片：骨架屏占位 + 加载失败兜底 */
 export function SmartImage({ src, alt, ratio, className = '', onClick }: Props) {
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading')
+  const imgRef = useRef<HTMLImageElement>(null)
   const interactive = !!onClick && state === 'ok'
+
+  // 切换 src 时重置状态；命中缓存时浏览器不会再触发 onLoad，需主动检查
+  useEffect(() => {
+    setState('loading')
+    const img = imgRef.current
+    if (img?.complete) setState(img.naturalWidth > 0 ? 'ok' : 'error')
+  }, [src])
+
   return (
     <div
       className={`relative overflow-hidden bg-raised ${interactive ? 'group cursor-zoom-in' : ''} ${className}`}
@@ -24,6 +33,8 @@ export function SmartImage({ src, alt, ratio, className = '', onClick }: Props) 
       {state === 'loading' && <div className="skeleton absolute inset-0" aria-hidden="true" />}
       {state !== 'error' && (
         <img
+          ref={imgRef}
+          key={src}
           src={src}
           alt={alt}
           loading="lazy"
@@ -37,7 +48,6 @@ export function SmartImage({ src, alt, ratio, className = '', onClick }: Props) 
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3 text-center text-xs text-muted" role="alert">
           <span className="text-base">🖼️</span>
           <span>图片加载失败</span>
-          <span className="break-all opacity-70">{src}</span>
         </div>
       )}
       {interactive && (

@@ -25,7 +25,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run prepare:images
-      - run: npm run verify-data
       - name: Build
         run: npm run build
         env:

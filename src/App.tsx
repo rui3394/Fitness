@@ -45,7 +45,7 @@ export default function App() {
   const [muscleId, setMuscleId] = useState<string | null>(init.muscleId)
   const [actionId, setActionId] = useState<string | null>(init.actionId)
   const [hover, setHover] = useState<HoverInfo>({ group: null, muscle: null })
-  const [tip, setTip] = useState<{ x: number; y: number } | null>(null)
+  const [tip, setTip] = useState<{ x: number; y: number; view: View } | null>(null)
   const [lightbox, setLightbox] = useState<{ items: GalleryItem[]; index: number } | null>(null)
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   const panelRef = useRef<HTMLDivElement>(null)
@@ -140,6 +140,7 @@ export default function App() {
     onExit: exitFocus,
     onFlip: (view) => setFacing(view),
     onOpenLightbox: (items, index) => setLightbox({ items, index }),
+    onOpenOverview: (kind) => openOverview(kind),
   }
 
   // Esc：关闭灯箱 / 退出亚肌群 / 返回全身
@@ -161,11 +162,12 @@ export default function App() {
   const onHover = (next: HoverInfo | null, e?: React.MouseEvent) => {
     setHover(next ?? { group: null, muscle: null })
     if (!next || !e) return setTip(null)
-    const el = (e.currentTarget as Element).closest('.relative') as HTMLElement
-    const r = el.getBoundingClientRect()
+    const target = e.currentTarget as Element
+    const r = (target.closest('.relative') as HTMLElement).getBoundingClientRect()
     setTip({
       x: Math.min(Math.max(e.clientX - r.left, 70), r.width - 70),
       y: Math.min(Math.max(e.clientY - r.top, 56), r.height - 6),
+      view: ((target.closest('[data-view]') as HTMLElement)?.dataset.view ?? 'front') as View,
     })
   }
 
@@ -181,7 +183,7 @@ export default function App() {
     const item = OVERVIEW[k] ? toGalleryItem(OVERVIEW[k]!, OVERVIEW_LABEL[k]) : null
     return item ? [item] : []
   })
-  const openOverview = (k: 'A' | 'B') => {
+  function openOverview(k: 'A' | 'B') {
     const i = overviewItems.findIndex((it) => it.title === OVERVIEW_LABEL[k])
     if (i >= 0) setLightbox({ items: overviewItems, index: i })
   }
@@ -276,7 +278,7 @@ export default function App() {
               <div key={v} className="relative h-[58vh] min-h-0 sm:h-[52vh] lg:h-full">
                 {figure(v, 'absolute inset-0')}
                 {layout === 'both' && <div className="pointer-events-none absolute left-2 top-1 text-xs font-semibold text-muted">{VIEWS[v].label}</div>}
-                {layout === 'single' && tip && tipTitle && (
+                {tip && tip.view === v && tipTitle && (
                   <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-surface/95 px-3 py-1.5 text-xs shadow-lg backdrop-blur" style={{ left: tip.x, top: tip.y - 10 }}>
                     <div className="font-semibold text-ink">{tipTitle}</div>
                     <div className="text-muted">{tipSub}</div>
@@ -309,7 +311,7 @@ export default function App() {
         {/* 右：结构化详情 */}
         <div ref={panelRef} className="min-w-0 scroll-mt-20 space-y-4 lg:h-[calc(100vh-76px)] lg:overflow-y-auto lg:pr-1">
           {mode === 'action' ? (
-            <ActionPanel actionId={actionId} facing={facing} api={api} />
+            <ActionPanel actionId={actionId} facing={facing} api={api} single={layout === 'single'} />
           ) : currentMuscle ? (
             <MusclePanel muscle={currentMuscle} api={api} />
           ) : groupId ? (

@@ -18,12 +18,15 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
   const [t, setT] = useState({ x: 0, y: 0, s: 1 })
   const [dragging, setDragging] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  const [error, setError] = useState(false)
+  const downAt = useRef<{ x: number; y: number; onStage: boolean } | null>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
 
   useEffect(() => {
     setT({ x: 0, y: 0, s: 1 })
     setLoaded(false)
+    setError(false)
   }, [index])
 
   useEffect(() => {
@@ -72,6 +75,7 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
   const onPointerDown = (e: React.PointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId)
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    downAt.current = { x: e.clientX, y: e.clientY, onStage: e.target === e.currentTarget }
     setDragging(true)
   }
 
@@ -100,6 +104,10 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
   const onPointerUp = (e: React.PointerEvent) => {
     pointers.current.delete(e.pointerId)
     if (!pointers.current.size) setDragging(false)
+    // 在黑色遮罩空白处单击（未拖动）关闭
+    const d = downAt.current
+    downAt.current = null
+    if (d?.onStage && pointers.current.size === 0 && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) onClose()
   }
 
   if (!item) return null
@@ -114,7 +122,7 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
           </div>
         </div>
         <div className="flex items-center gap-1 text-xs">
-          <button className="lb-btn" onClick={() => setT((p) => ({ ...p, x: 0, y: 0, s: clamp(p.s / 1.4, MIN, MAX) }))} aria-label="缩小">−</button>
+          <button className="lb-btn" onClick={() => zoomAt(0, 0, 1 / 1.4)} aria-label="缩小">−</button>
           <span className="w-12 text-center tabular-nums">{Math.round(t.s * 100)}%</span>
           <button className="lb-btn" onClick={() => zoomAt(0, 0, 1.4)} aria-label="放大">+</button>
           <button className="lb-btn" onClick={() => setT({ x: 0, y: 0, s: 1 })}>复位</button>
@@ -132,13 +140,15 @@ export function Lightbox({ items, index, onIndex, onClose }: Props) {
         onPointerCancel={onPointerUp}
         onDoubleClick={() => setT((p) => (p.s > MIN ? { x: 0, y: 0, s: 1 } : { x: 0, y: 0, s: 2.5 }))}
       >
-        {!loaded && <div className="absolute h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-white/80" />}
+        {!loaded && !error && <div className="absolute h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-white/80" />}
+        {error && <div className="absolute inset-0 grid place-items-center text-sm text-white/70">图片加载失败</div>}
         <img
           key={item.src}
           src={item.src}
           alt={item.title}
           draggable={false}
           onLoad={() => setLoaded(true)}
+          onError={() => setError(true)}
           className="max-h-full max-w-full select-none object-contain"
           style={{
             opacity: loaded ? 1 : 0,

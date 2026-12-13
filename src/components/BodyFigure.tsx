@@ -108,7 +108,9 @@ export function BodyFigure(props: Props) {
     })
     const padX = 3.5
     const padY = 4
-    const w = Math.max(x2 - x1 + padX * 2, 17)
+    // 引导线标签的文字伸出身体两侧，含热点时额外留白避免被裁切
+    const labelPad = HOTSPOTS.some((h) => h.group === focusGroup && h.view === view) ? 5.5 : 0
+    const w = Math.max(x2 - x1 + (padX + labelPad) * 2, 17)
     const h = Math.max(y2 - y1 + padY * 2, 19)
     setTarget({ x: (x1 + x2) / 2 - w / 2, y: (y1 + y2) / 2 - h / 2, w, h })
   }, [focusGroup, view, split])
@@ -161,14 +163,14 @@ export function BodyFigure(props: Props) {
     onMouseMove: (e: React.MouseEvent) => onHover({ group, muscle }, e),
     onMouseLeave: () => onHover(null),
     onClick: () => (mode === 'action' ? onPickMuscle(muscle) : props.groupId ? onPickMuscle(muscle) : onPickGroup(group)),
-    onKeyDown: (e: React.KeyboardEvent) => e.key === 'Enter' && (mode === 'action' || props.groupId ? onPickMuscle(muscle) : onPickGroup(group)),
+    onKeyDown: (e: React.KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), mode === 'action' || props.groupId ? onPickMuscle(muscle) : onPickGroup(group)),
   })
 
   const clipId = `chest-${view}`
   const mirror = (x: number) => center * 2 - x
 
   return (
-    <div className={className}>
+    <div className={className} data-view={view}>
       <div className="relative h-full w-full">
       <svg
         ref={svgRef}
@@ -224,7 +226,8 @@ export function BodyFigure(props: Props) {
             const active = l.sel || l.hi || (mode === 'action' && l.on)
             const group = muscleGroup(h.muscle)
             const color = mode === 'action' && l.on ? '#ffb020' : GROUP_COLOR[group]
-            const visible = mode === 'action' ? l.on : !props.groupId || props.groupId === group
+            // 引导线只在聚焦到所属大肌群、或 A 表高亮命中时出现，避免全身态下孤立飘字
+            const visible = mode === 'action' ? l.on : props.groupId === group
             const text = active ? 'var(--ink)' : 'var(--muted)'
             const start = h.flip ? !right : right
             const textStart = start ? lx : lx - h.text.length * 1.8
@@ -235,15 +238,15 @@ export function BodyFigure(props: Props) {
                 data-group={group}
                 data-muscle={h.muscle}
                 role="button"
-                tabIndex={0}
-                aria-label={h.muscle}
-                opacity={visible ? 1 : 0.25}
-                style={{ transition: 'opacity 220ms ease' }}
+                tabIndex={visible ? 0 : -1}
+                aria-label={h.text}
+                opacity={visible ? 1 : 0}
+                style={{ transition: 'opacity 220ms ease', pointerEvents: visible ? 'auto' : 'none' }}
                 onMouseEnter={(e) => onHover({ group, muscle: h.muscle }, e)}
                 onMouseMove={(e) => onHover({ group, muscle: h.muscle }, e)}
                 onMouseLeave={() => onHover(null)}
                 onClick={() => (props.groupId || mode === 'action' ? onPickMuscle(h.muscle) : onPickGroup(group))}
-                onKeyDown={(e) => e.key === 'Enter' && (props.groupId || mode === 'action' ? onPickMuscle(h.muscle) : onPickGroup(group))}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), props.groupId || mode === 'action' ? onPickMuscle(h.muscle) : onPickGroup(group))}
               >
                 <title>{h.text}</title>
                 <line x1={ax} y1={h.ay} x2={lx} y2={h.ly} stroke={color} strokeWidth={0.18} strokeDasharray="0.5 0.35" opacity={0.9} />

@@ -45,7 +45,9 @@ export const REGIONS: Record<View, Region[]> = {
     { muscle: 'lower_chest', group: 'chest', src: both('chest-lower'), clip: 'lower' },
     { muscle: 'biceps_brachii', group: 'arms', src: both('biceps') },
     { muscle: 'brachioradialis', group: 'arms', src: both('forearm') },
-    { muscle: 'rectus_abdominis', group: 'core', src: [...both('abs-upper'), ...both('abs-lower')] },
+    // 注意：参考图系里 abs-upper / abs-lower 的几何位置是腰下方的骨盆区，
+    // 腹部正中的腹直肌方块实际在 obliques / serratus-anterior 路径中
+    { muscle: 'rectus_abdominis', group: 'core', src: [...both('obliques'), ...both('serratus-anterior')] },
     { muscle: 'quadriceps', group: 'legs_glutes', src: both('quads') },
   ],
   back: [

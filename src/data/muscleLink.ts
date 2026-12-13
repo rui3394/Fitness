@@ -30,7 +30,9 @@ export function resolveActionMuscle(name: string, muscles: Array<{ id: string; n
 /** 把 B 表中某肌群的一条关节活动关联到 A 表条目，返回 ID 或 null */
 export function linkMuscleAction(name: string, actions: Array<{ id: string; action: string }>): string | null {
   const key = stripNote(name)
-  const hits = actions.filter((a) => key === a.action || key.startsWith(a.action))
+  const hits = actions
+    .map((a) => ({ id: a.id, base: stripNote(a.action) }))
+    .filter((a) => key === a.base || key.startsWith(a.base) || key.includes(a.base))
   // 取最长匹配，避免「肩屈」误配到更长的名称
-  return hits.sort((a, b) => b.action.length - a.action.length)[0]?.id ?? null
+  return hits.sort((a, b) => b.base.length - a.base.length)[0]?.id ?? null
 }

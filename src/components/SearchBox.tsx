@@ -45,7 +45,7 @@ export function SearchBox({ onPick }: { onPick: (r: SearchResult) => void }) {
           } else if (e.key === 'Enter' && results[active]) choose(results[active])
           else if (e.key === 'Escape') setOpen(false)
         }}
-        placeholder="搜索肌群 / 动作 / 关节活动，如「卧推」"
+        placeholder="搜索肌群、动作或关节活动"
         aria-label="全局搜索"
         role="combobox"
         aria-expanded={open && results.length > 0}
