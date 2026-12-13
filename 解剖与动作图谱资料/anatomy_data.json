@@ -1,0 +1,1270 @@
+{
+  "meta": {
+    "source": "健身Excel超级套表.xlsx（作者：B站 好人松松）",
+    "scope": "第26-30表解剖与拉伸图谱 + 第21-24表训练动作与关节活动对照",
+    "simplification_note": "和标准解剖学相比，删除了健身极少利用的关节活动（如各关节内外旋、髋屈、踝伸）以及非目标小肌群（如肩屈时的喙肱肌、菱形肌、腘肌等），仅在拉伸原理中补充提及肩内外旋和脊柱/颈椎活动。"
+  },
+  "major_groups": [
+    {
+      "id": "shoulder",
+      "name": "肩（三角肌）",
+      "overview_image": "30_肌肉的关节活动_图示版/03_三角肌_前中后束.png",
+      "sub_muscles": [
+        {
+          "id": "anterior_deltoid",
+          "name": "肩前束",
+          "origin": "锁骨外1/3",
+          "insertion": "肱骨三角肌粗隆",
+          "joint_actions": [
+            {
+              "action": "肩屈",
+              "role": "主",
+              "description": "大臂在矢状面从后往前抬"
+            },
+            {
+              "action": "大臂外旋的肩外展",
+              "role": "主",
+              "description": "宽握推举中大臂外旋位辅助外展"
+            },
+            {
+              "action": "肩水平内收",
+              "role": "次",
+              "description": "大臂在水平面从外往内"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "杠铃/哑铃片前平举",
+              "pattern": "肩屈",
+              "type": "单关节"
+            },
+            {
+              "name": "器械/哑铃/史密斯推举",
+              "pattern": "肩屈 mix 肩外展 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "窄距卧推",
+              "pattern": "肩屈 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "水平夹胸 / 水平推胸",
+              "pattern": "肩水平内收 (+肘伸)",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩水平内收 + 肩内旋",
+            "lengthen": "肩水平外展 + 肩外旋",
+            "cue": "大臂在水平位扶住固定物（肩水平外展），肘窝朝天（肩外旋），类似宽握推举起始姿势",
+            "image": "26_上身肌肉拉伸/01_胸大肌_肩前束.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/03_三角肌_前中后束.png",
+            "29_关节活动的肌肉_图示版/01_肩屈.png",
+            "29_关节活动的肌肉_图示版/05_肩水平内收.png"
+          ]
+        },
+        {
+          "id": "lateral_deltoid",
+          "name": "肩中束",
+          "origin": "肩胛骨肩峰",
+          "insertion": "肱骨三角肌粗隆",
+          "joint_actions": [
+            {
+              "action": "肩外展",
+              "role": "主",
+              "description": "大臂在冠状面从内往外抬起"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "哑铃/龙门架侧平举",
+              "pattern": "肩外展",
+              "type": "单关节"
+            },
+            {
+              "name": "杠铃提拉",
+              "pattern": "肩外展 + 肘屈",
+              "type": "复合"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩外展",
+            "lengthen": "肩内收",
+            "cue": "单手背在背后（肩内收），让大臂在冠状面往内，另一只手可拽住手腕保持姿势",
+            "image": "26_上身肌肉拉伸/05_肩中束.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/03_三角肌_前中后束.png",
+            "29_关节活动的肌肉_图示版/04_肩外展.png"
+          ]
+        },
+        {
+          "id": "posterior_deltoid",
+          "name": "肩后束",
+          "origin": "肩胛骨肩胛冈",
+          "insertion": "肱骨三角肌粗隆",
+          "joint_actions": [
+            {
+              "action": "肩水平外展",
+              "role": "主",
+              "description": "大臂在水平面从内往外打开"
+            },
+            {
+              "action": "肩伸",
+              "role": "次",
+              "description": "大臂在矢状面从前往后拉"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "蝴蝶机反向飞鸟",
+              "pattern": "肩水平外展",
+              "type": "单关节"
+            },
+            {
+              "name": "龙门架反向飞鸟",
+              "pattern": "肩水平外展",
+              "type": "单关节"
+            },
+            {
+              "name": "哑铃俯身飞鸟",
+              "pattern": "肩水平外展",
+              "type": "单关节"
+            },
+            {
+              "name": "坐姿器械/绳索划船（水平开肘）",
+              "pattern": "肩水平外展 + 肘屈",
+              "type": "复合（需接近或达到水平开肘）"
+            },
+            {
+              "name": "窄握划船 / 窄握下拉 / 窄握引体",
+              "pattern": "肩伸 + 肘屈",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩水平外展 + 肩外旋",
+            "lengthen": "肩水平内收 + 肩内旋",
+            "cue": "大臂去摸另一侧肩膀（肩水平内收），肘窝朝天（肩内旋），另一手扶肘稳定",
+            "image": "26_上身肌肉拉伸/06_肩后束.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/03_三角肌_前中后束.png",
+            "29_关节活动的肌肉_图示版/06_肩水平外展.png",
+            "29_关节活动的肌肉_图示版/02_肩伸.png"
+          ]
+        },
+        {
+          "id": "supraspinatus",
+          "name": "冈上肌（非表层/辅助）",
+          "origin": "肩胛骨冈上窝",
+          "insertion": "肱骨大结节",
+          "joint_actions": [
+            {
+              "action": "肩外展",
+              "role": "辅",
+              "description": "表28/29 A表列入肩外展二肌"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "侧平举 / 提拉",
+              "pattern": "肩外展",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": null,
+          "images": [
+            "29_关节活动的肌肉_图示版/04_肩外展.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chest",
+      "name": "胸（胸大肌）",
+      "overview_image": "30_肌肉的关节活动_图示版/01_胸大肌_上中下胸.png",
+      "sub_muscles": [
+        {
+          "id": "upper_chest",
+          "name": "上胸",
+          "origin": "锁骨内1/2",
+          "insertion": "肱骨大结节嵴",
+          "joint_actions": [
+            {
+              "action": "肩水平内收 mix 肩屈",
+              "role": "主",
+              "description": "上斜推/上斜夹胸动作轨迹"
+            },
+            {
+              "action": "肩水平内收",
+              "role": "主",
+              "description": "大臂在水平面从外往内"
+            },
+            {
+              "action": "肩屈",
+              "role": "次",
+              "description": "越靠上的肌纤维越竖直，肩屈贡献越大"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "杠铃/哑铃/史密斯上斜卧推",
+              "pattern": "肩水平内收 mix 肩屈 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "器械上斜推胸",
+              "pattern": "肩水平内收 mix 肩屈 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "龙门架上斜夹胸",
+              "pattern": "肩水平内收 mix 肩屈",
+              "type": "单关节"
+            },
+            {
+              "name": "水平夹胸 / 水平推胸",
+              "pattern": "肩水平内收 (+肘伸)",
+              "type": "复合/单关节"
+            },
+            {
+              "name": "前平举 / 窄距卧推 / 窄距推举",
+              "pattern": "肩屈 (+肘伸)",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩水平内收 + 肩内旋",
+            "lengthen": "肩水平外展 + 肩外旋",
+            "cue": "同胸大肌通用门框拉伸",
+            "image": "26_上身肌肉拉伸/01_胸大肌_肩前束.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/01_胸大肌_上中下胸.png",
+            "29_关节活动的肌肉_图示版/05_肩水平内收.png",
+            "29_关节活动的肌肉_图示版/01_肩屈.png"
+          ]
+        },
+        {
+          "id": "middle_chest",
+          "name": "中胸",
+          "origin": "胸骨",
+          "insertion": "肱骨大结节嵴",
+          "joint_actions": [
+            {
+              "action": "肩水平内收",
+              "role": "主",
+              "description": "大臂在水平面从外往内"
+            },
+            {
+              "action": "肩内收（0–30°末端）",
+              "role": "次",
+              "description": "外展0–30°贴近身体末端中胸更有利"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "蝴蝶机夹胸",
+              "pattern": "肩水平内收",
+              "type": "单关节"
+            },
+            {
+              "name": "龙门架水平夹胸",
+              "pattern": "肩水平内收",
+              "type": "单关节"
+            },
+            {
+              "name": "杠铃/哑铃/史密斯平板卧推",
+              "pattern": "肩水平内收 mix 肩屈 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "器械水平推胸 / 俯卧撑",
+              "pattern": "肩水平内收 mix 肩屈 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "龙门架下夹胸（末端）/ 宽握下拉引体",
+              "pattern": "肩内收 (+肘屈)",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩水平内收 + 肩内旋",
+            "lengthen": "肩水平外展 + 肩外旋",
+            "cue": "大臂水平扶固定物做肩水平外展+肩外旋",
+            "image": "26_上身肌肉拉伸/01_胸大肌_肩前束.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/01_胸大肌_上中下胸.png",
+            "29_关节活动的肌肉_图示版/05_肩水平内收.png",
+            "29_关节活动的肌肉_图示版/03_肩内收.png"
+          ]
+        },
+        {
+          "id": "lower_chest",
+          "name": "下胸",
+          "origin": "6–7肋软骨、腹直肌鞘",
+          "insertion": "肱骨大结节嵴",
+          "joint_actions": [
+            {
+              "action": "肩水平内收 mix 肩内收",
+              "role": "主",
+              "description": "下斜推/下斜夹胸/双杠臂屈伸轨迹"
+            },
+            {
+              "action": "肩内收（30–180°前中程）",
+              "role": "次",
+              "description": "外展30–180°范围下胸发力更有利"
+            },
+            {
+              "action": "肩伸（不能过伸）",
+              "role": "次",
+              "description": "偏竖直向下胸纤维做肩伸"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "龙门架下斜夹胸 / 完全下夹胸",
+              "pattern": "肩水平内收 mix 肩内收 / 肩内收",
+              "type": "单关节"
+            },
+            {
+              "name": "杠铃/哑铃/史密斯/器械下斜推",
+              "pattern": "肩水平内收 mix 肩内收 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "双杠臂屈伸（上身前趴30–60°）",
+              "pattern": "肩水平内收 mix 肩内收 + 肘伸",
+              "type": "复合"
+            },
+            {
+              "name": "仰卧直臂上拉 / 窄握划船下拉引体",
+              "pattern": "肩伸 (+肘屈)",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩水平内收 + 肩内旋",
+            "lengthen": "肩水平外展 + 肩外旋",
+            "cue": "同胸大肌门框拉伸",
+            "image": "26_上身肌肉拉伸/01_胸大肌_肩前束.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/01_胸大肌_上中下胸.png",
+            "29_关节活动的肌肉_图示版/03_肩内收.png",
+            "29_关节活动的肌肉_图示版/02_肩伸.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "name": "背（背部肌群）",
+      "overview_image": "30_肌肉的关节活动_图示版/04_背部肌群.png",
+      "sub_muscles": [
+        {
+          "id": "latissimus_dorsi",
+          "name": "背阔肌",
+          "origin": "9–12肋、T7–L5椎、髂嵴",
+          "insertion": "肱骨小结节间沟",
+          "joint_actions": [
+            {
+              "action": "肩伸",
+              "role": "主",
+              "description": "大臂在矢状面从前往后拉"
+            },
+            {
+              "action": "肩内收",
+              "role": "主",
+              "description": "大臂在冠状面从外往内夹"
+            },
+            {
+              "action": "肩胛骨下沉",
+              "role": "辅",
+              "description": "表28肩胛骨部分列出"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "宽握引体向上 / 宽握高位下拉",
+              "pattern": "肩内收 + 肘屈",
+              "type": "复合"
+            },
+            {
+              "name": "中握高位下拉",
+              "pattern": "肩内收 mix 肩伸 + 肘屈",
+              "type": "复合"
+            },
+            {
+              "name": "窄握下拉 / 窄握坐姿划船 / 单边哑铃划船",
+              "pattern": "肩伸 + 肘屈",
+              "type": "复合"
+            },
+            {
+              "name": "龙门架直臂下压 / 仰卧直臂上拉",
+              "pattern": "肩伸",
+              "type": "单关节"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩内收 + 躯干侧屈",
+            "lengthen": "肩外展 + 躯干反向侧屈",
+            "cue": "大臂在冠状面完全抬起（肩外展），躯干向对侧侧倾（反向侧屈）",
+            "image": "26_上身肌肉拉伸/02_背阔肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/04_背部肌群.png",
+            "29_关节活动的肌肉_图示版/02_肩伸.png",
+            "29_关节活动的肌肉_图示版/03_肩内收.png"
+          ]
+        },
+        {
+          "id": "teres_major",
+          "name": "大圆肌",
+          "origin": "肩胛骨背面下角",
+          "insertion": "肱骨小结节嵴",
+          "joint_actions": [
+            {
+              "action": "肩伸",
+              "role": "主",
+              "description": "与背阔肌高度同步"
+            },
+            {
+              "action": "肩内收",
+              "role": "主",
+              "description": "大臂在冠状面从外往内"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "窄握引体 / 窄握下拉 / 窄握划船",
+              "pattern": "肩伸 + 肘屈",
+              "type": "复合"
+            },
+            {
+              "name": "宽握引体 / 宽握高位下拉",
+              "pattern": "肩内收 + 肘屈",
+              "type": "复合"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩内收 / 肩伸",
+            "lengthen": "肩外展 / 肩屈",
+            "cue": "随背阔肌过头肩外展拉伸一并拉长",
+            "image": "26_上身肌肉拉伸/02_背阔肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/04_背部肌群.png",
+            "29_关节活动的肌肉_图示版/02_肩伸.png",
+            "29_关节活动的肌肉_图示版/03_肩内收.png"
+          ]
+        },
+        {
+          "id": "infraspinatus",
+          "name": "冈下肌（上部）",
+          "origin": "肩胛骨冈下窝",
+          "insertion": "肱骨大结节",
+          "joint_actions": [
+            {
+              "action": "肩水平外展",
+              "role": "主",
+              "description": "大臂在水平面从内往外打开"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "蝴蝶机反向飞鸟 / 龙门架反向飞鸟 / 俯身飞鸟",
+              "pattern": "肩水平外展",
+              "type": "单关节"
+            },
+            {
+              "name": "开肘划船（杠铃宽握划船 / 坐姿水平开肘划船）",
+              "pattern": "肩水平外展 + 肘屈",
+              "type": "复合（需接近或达到水平开肘）"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩水平外展 + 肩外旋",
+            "lengthen": "肩水平内收 + 肩内旋",
+            "cue": "可配合肩后束水平内收+肩内旋拉伸",
+            "image": "26_上身肌肉拉伸/06_肩后束.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/04_背部肌群.png",
+            "29_关节活动的肌肉_图示版/06_肩水平外展.png"
+          ]
+        },
+        {
+          "id": "upper_trapezius",
+          "name": "上斜方肌",
+          "origin": null,
+          "insertion": null,
+          "origin_note": "原表未单独标注起止点文字，详见 30_肌肉的关节活动_图示版/04_背部肌群.png",
+          "joint_actions": [
+            {
+              "action": "肩胛骨上提",
+              "role": "主",
+              "description": "耸肩"
+            },
+            {
+              "action": "肩胛骨上旋",
+              "role": "辅",
+              "description": "与下斜方肌、前锯肌形成环状力偶，肩外展/肩屈超30°伴随上旋"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "哑铃耸肩",
+              "pattern": "肩胛骨上提",
+              "type": "单关节"
+            },
+            {
+              "name": "推举 / 前平举 / 侧平举",
+              "pattern": "肩胛骨上旋（伴随活动）",
+              "type": "伴随参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "颈椎伸 + 颈椎侧屈",
+            "lengthen": "颈椎屈 + 颈椎反向侧屈",
+            "cue": "低头（颈椎屈）再向对侧偏头（颈椎反向侧屈），可用手扶头保持",
+            "image": "26_上身肌肉拉伸/07_上斜方肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/04_背部肌群.png"
+          ]
+        },
+        {
+          "id": "middle_lower_trapezius",
+          "name": "中下斜方肌",
+          "origin": null,
+          "insertion": null,
+          "origin_note": "原表未单独标注起止点文字，详见 30_肌肉的关节活动_图示版/04_背部肌群.png",
+          "joint_actions": [
+            {
+              "action": "肩胛骨后缩（内收）",
+              "role": "主",
+              "description": "后缩肩胛骨"
+            },
+            {
+              "action": "肩胛骨下沉（下斜方肌）",
+              "role": "辅",
+              "description": "沉肩"
+            },
+            {
+              "action": "肩胛骨上旋（下斜方肌）",
+              "role": "辅",
+              "description": "配合上斜方肌、前锯肌"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "开肘划船（做肩胛骨前引与后缩）",
+              "pattern": "肩胛骨后缩 + 肩水平外展",
+              "type": "复合"
+            },
+            {
+              "name": "高位下拉（下斜方肌沉肩）",
+              "pattern": "肩胛骨下沉",
+              "type": "伴随参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩胛骨后缩",
+            "lengthen": "肩胛骨前引",
+            "cue": "手臂在矢状面扶固定物，背部往后拉动做含胸姿势（肩胛骨前引），往胸腔吸气进一步拉长",
+            "image": "26_上身肌肉拉伸/08_中下斜方肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/04_背部肌群.png"
+          ]
+        },
+        {
+          "id": "erector_spinae",
+          "name": "竖脊肌群",
+          "origin": null,
+          "insertion": null,
+          "origin_note": "原表未单独标注起止点文字，详见 30_肌肉的关节活动_图示版/04_背部肌群.png",
+          "joint_actions": [
+            {
+              "action": "脊柱伸",
+              "role": "主",
+              "description": "腰背打直反弓"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "山羊挺身",
+              "pattern": "脊柱伸",
+              "type": "脊柱动作"
+            },
+            {
+              "name": "传统硬拉 / 罗马尼亚硬拉",
+              "pattern": "维持脊柱抗屈曲稳定",
+              "type": "等长稳定"
+            }
+          ],
+          "stretch": {
+            "shorten": "脊柱伸（腰背打直反弓）",
+            "lengthen": "脊柱屈（弯腰弓背）",
+            "cue": "坐姿或站姿弯腰弓背（脊柱屈），手试图摸地面保持",
+            "image": "26_上身肌肉拉伸/10_竖脊肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/04_背部肌群.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arms",
+      "name": "手臂（肱二/肱肌/肱桡/肱三）",
+      "overview_image": "30_肌肉的关节活动_图示版/02_手臂与腹直肌.png",
+      "sub_muscles": [
+        {
+          "id": "biceps_brachii",
+          "name": "肱二头肌",
+          "origin": "肩胛骨喙突（短头）、肩胛骨盂上结节（长头）",
+          "insertion": "桡骨粗隆",
+          "joint_actions": [
+            {
+              "action": "肘屈",
+              "role": "主",
+              "description": "适合小臂旋后（掌心朝上）的肘屈"
+            },
+            {
+              "action": "肩屈",
+              "role": "次",
+              "description": "大臂从后往前抬"
+            },
+            {
+              "action": "肩外展（外旋位长头）",
+              "role": "次",
+              "description": "大臂外旋手心朝天时转至外展运动面参与"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "正手弯举（哑铃/杠铃/集中/器械/牧师椅）",
+              "pattern": "肘屈（小臂旋后）",
+              "type": "单关节"
+            },
+            {
+              "name": "下拉 / 引体 / 多数划船",
+              "pattern": "肩关节活动 + 肘屈",
+              "type": "复合"
+            },
+            {
+              "name": "前平举 / 窄距推举 / 窄距卧推",
+              "pattern": "肩屈 (+肘伸)",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩屈 + 肘屈 + 小臂旋后",
+            "lengthen": "肩伸 + 肘伸 + 小臂旋前",
+            "cue": "手臂打直（肘伸），在侧后方抓固定物（肩伸），拳眼朝下（小臂旋前）",
+            "image": "26_上身肌肉拉伸/03_肱二头肌.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/02_手臂与腹直肌.png",
+            "29_关节活动的肌肉_图示版/07_肘屈.png",
+            "29_关节活动的肌肉_图示版/01_肩屈.png"
+          ]
+        },
+        {
+          "id": "brachialis",
+          "name": "肱肌",
+          "origin": "肱骨约一半",
+          "insertion": "尺骨粗隆",
+          "joint_actions": [
+            {
+              "action": "肘屈",
+              "role": "主",
+              "description": "适合小臂旋前（掌心朝下）的肘屈"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "反手弯举（小臂旋前）",
+              "pattern": "肘屈",
+              "type": "单关节"
+            },
+            {
+              "name": "各类弯举 / 下拉 / 引体 / 多数划船",
+              "pattern": "肘屈",
+              "type": "辅助/单关节"
+            }
+          ],
+          "stretch": {
+            "shorten": "肘屈",
+            "lengthen": "肘伸",
+            "cue": "可随肱二头肌伸肘姿势一同拉长",
+            "image": "26_上身肌肉拉伸/03_肱二头肌.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/02_手臂与腹直肌.png",
+            "29_关节活动的肌肉_图示版/07_肘屈.png"
+          ]
+        },
+        {
+          "id": "brachioradialis",
+          "name": "肱桡肌",
+          "origin": "肱骨外侧髁上嵴",
+          "insertion": "桡骨茎突附近",
+          "joint_actions": [
+            {
+              "action": "肘屈",
+              "role": "主",
+              "description": "适合小臂中立位（大拇指朝上）的肘屈"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "锤式弯举（小臂中立）",
+              "pattern": "肘屈",
+              "type": "单关节"
+            },
+            {
+              "name": "各类弯举 / 下拉 / 引体 / 多数划船",
+              "pattern": "肘屈",
+              "type": "辅助/单关节"
+            }
+          ],
+          "stretch": {
+            "shorten": "肘屈",
+            "lengthen": "肘伸",
+            "cue": "伸直肘关节并旋前拉长",
+            "image": "26_上身肌肉拉伸/03_肱二头肌.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/02_手臂与腹直肌.png",
+            "29_关节活动的肌肉_图示版/07_肘屈.png"
+          ]
+        },
+        {
+          "id": "triceps_brachii",
+          "name": "肱三头肌（含长头/外侧头/内侧头）",
+          "origin": "外侧头：肱骨近端后侧约1/4；长头：肩胛骨盂下结节；（内侧头为非浅表肌，图29略）",
+          "insertion": "尺骨鹰嘴",
+          "joint_actions": [
+            {
+              "action": "肘伸",
+              "role": "主",
+              "description": "三头共同参与：肘关节从折叠到打直"
+            },
+            {
+              "action": "肩伸（仅长头，不能过伸）",
+              "role": "次",
+              "description": "长头跨肩关节，参与直臂下压等肩伸练背动作"
+            },
+            {
+              "action": "肩内收（仅长头）",
+              "role": "次",
+              "description": "表28注5提及宽握引体/下拉中有次要贡献"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "龙门架直杆下压 / 龙门架绳索臂屈伸",
+              "pattern": "肘伸",
+              "type": "单关节"
+            },
+            {
+              "name": "哑铃颈后臂屈伸 / 杠铃仰卧臂屈伸",
+              "pattern": "肘伸",
+              "type": "单关节"
+            },
+            {
+              "name": "窄距卧推 / 推胸 / 推举",
+              "pattern": "肩关节活动 + 肘伸",
+              "type": "复合"
+            }
+          ],
+          "stretch": {
+            "shorten": "肩伸 + 肘伸",
+            "lengthen": "肩屈 + 肘屈",
+            "cue": "手臂背在脑后（肩屈 + 肘屈），建议单边做以充分完成全幅屈肘",
+            "image": "26_上身肌肉拉伸/04_肱三头肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/02_手臂与腹直肌.png",
+            "29_关节活动的肌肉_图示版/08_肘伸.png",
+            "29_关节活动的肌肉_图示版/02_肩伸.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "name": "核心（腹直肌）",
+      "overview_image": "30_肌肉的关节活动_图示版/02_手臂与腹直肌.png",
+      "sub_muscles": [
+        {
+          "id": "rectus_abdominis",
+          "name": "腹直肌",
+          "origin": null,
+          "insertion": null,
+          "origin_note": "原表未单独标注起止点文字，详见 30_肌肉的关节活动_图示版/02_手臂与腹直肌.png",
+          "joint_actions": [
+            {
+              "action": "躯干前屈（脊柱屈）",
+              "role": "主",
+              "description": "上身向前卷曲"
+            },
+            {
+              "action": "骨盆后倾",
+              "role": "主",
+              "description": "骨盆向上卷起"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "平板卷腹",
+              "pattern": "躯干前屈",
+              "type": "核心"
+            },
+            {
+              "name": "悬垂举腿",
+              "pattern": "骨盆后倾（+髋屈）",
+              "type": "核心"
+            }
+          ],
+          "stretch": {
+            "shorten": "脊柱屈",
+            "lengthen": "脊柱伸",
+            "cue": "趴于地面腰背反弓（脊柱伸），不是仰脖子而是腰背反弓，往腹腔吸气进一步拉长",
+            "image": "26_上身肌肉拉伸/09_腹直肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/02_手臂与腹直肌.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legs_glutes",
+      "name": "臀腿（臀/股四/腘绳/小腿）",
+      "overview_image": "30_肌肉的关节活动_图示版/06_臀腿后侧与小腿.png",
+      "sub_muscles": [
+        {
+          "id": "quadriceps",
+          "name": "股四头肌（股内侧/股中间/股外侧/股直肌）",
+          "origin": "髂骨（股直肌）、股骨大转子附近（股内侧/中间/外侧肌）",
+          "insertion": "胫骨粗隆",
+          "joint_actions": [
+            {
+              "action": "膝伸",
+              "role": "主",
+              "description": "膝关节从折叠变为打直"
+            },
+            {
+              "action": "髋屈（仅股直肌）",
+              "role": "辅",
+              "description": "图30注：股直肌除了膝伸还能髋屈"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "器械腿屈伸",
+              "pattern": "膝伸",
+              "type": "单关节"
+            },
+            {
+              "name": "杠铃深蹲 / 史密斯深蹲 / 哈克机 / 倒蹬机 / 箭步蹲",
+              "pattern": "膝伸 + 髋伸",
+              "type": "复合"
+            }
+          ],
+          "stretch": {
+            "shorten": "髋屈 + 膝伸",
+            "lengthen": "髋伸 + 膝屈",
+            "cue": "站姿一手拉起小腿（膝屈），另一手扶固定物，用力后伸大腿或拉小腿",
+            "image": "27_下身肌肉拉伸/01_股四头肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/05_股四头肌.png",
+            "29_关节活动的肌肉_图示版/11_膝伸.png"
+          ]
+        },
+        {
+          "id": "gluteus_maximus",
+          "name": "臀大肌",
+          "origin": "髂骨后方、骶骨、尾骨",
+          "insertion": "髂胫束、股骨臀肌粗隆",
+          "joint_actions": [
+            {
+              "action": "髋伸",
+              "role": "主",
+              "description": "大腿相对于躯干从前往后（夹角变大）"
+            },
+            {
+              "action": "髋外展（少部分侧面纤维）",
+              "role": "次",
+              "description": "器械髋外展等"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "器械臀冲 / 杠铃臀冲",
+              "pattern": "髋伸 + 膝伸(轻微)",
+              "type": "复合/偏髋主导"
+            },
+            {
+              "name": "龙门架绳索后踢",
+              "pattern": "髋伸",
+              "type": "单关节"
+            },
+            {
+              "name": "罗马尼亚/传统硬拉 / 深蹲 / 箭步蹲",
+              "pattern": "髋伸 + 膝伸",
+              "type": "复合"
+            },
+            {
+              "name": "器械髋外展 / 弹力带髋外展",
+              "pattern": "髋外展",
+              "type": "单关节"
+            }
+          ],
+          "stretch": {
+            "shorten": "髋伸 + 髋外展",
+            "lengthen": "髋屈 + 髋内收",
+            "cue": "躺姿大腿贴近肚子（髋屈），扶住大腿往身体内侧下压（髋内收），双手抱膝保持",
+            "image": "27_下身肌肉拉伸/03_臀大肌.jpg"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/06_臀腿后侧与小腿.png",
+            "29_关节活动的肌肉_图示版/09_髋伸.png"
+          ]
+        },
+        {
+          "id": "hamstrings",
+          "name": "腘绳肌（股二头肌+半腱肌+半膜肌）",
+          "origin": "坐骨结节（注：股二头肌短头未跨髋，不能伸髋）",
+          "insertion": "膝关节附近胫腓骨近端",
+          "joint_actions": [
+            {
+              "action": "髋伸",
+              "role": "主",
+              "description": "股二短头除外"
+            },
+            {
+              "action": "膝屈",
+              "role": "主",
+              "description": "膝关节从打直变为折叠"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "罗马尼亚/传统硬拉",
+              "pattern": "髋伸 + 膝伸",
+              "type": "复合"
+            },
+            {
+              "name": "臀冲 / 龙门架绳索后踢",
+              "pattern": "髋伸",
+              "type": "髋伸类"
+            },
+            {
+              "name": "俯卧/坐姿器械腿弯举",
+              "pattern": "膝屈",
+              "type": "单关节"
+            },
+            {
+              "name": "北欧挺",
+              "pattern": "膝屈",
+              "type": "单关节"
+            }
+          ],
+          "stretch": {
+            "shorten": "髋伸 + 膝屈",
+            "lengthen": "髋屈 + 膝伸",
+            "cue": "坐姿大小腿打直紧贴地面（膝伸），身体尽量俯身前倾（髋屈）",
+            "image": "27_下身肌肉拉伸/02_腘绳肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/06_臀腿后侧与小腿.png",
+            "29_关节活动的肌肉_图示版/09_髋伸.png",
+            "29_关节活动的肌肉_图示版/12_膝屈.png"
+          ]
+        },
+        {
+          "id": "gastrocnemius",
+          "name": "腓肠肌",
+          "origin": "股骨外侧髁（外侧头）、股骨内侧髁（内侧头）",
+          "insertion": "跟骨",
+          "joint_actions": [
+            {
+              "action": "足跖屈（踝屈）",
+              "role": "主",
+              "description": "小腿往足底方向屈（绷脚尖）"
+            },
+            {
+              "action": "膝屈",
+              "role": "次",
+              "description": "跨过膝关节，协助弯腿"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "器械提踵 / 哑铃提踵 / 杠铃提踵",
+              "pattern": "足跖屈",
+              "type": "单关节"
+            },
+            {
+              "name": "器械腿弯举 / 北欧挺",
+              "pattern": "膝屈",
+              "type": "辅助参与"
+            }
+          ],
+          "stretch": {
+            "shorten": "足背伸（绷脚背）",
+            "lengthen": "足背屈（勾脚背）",
+            "cue": "扶墙一脚在前一脚在后，后脚膝降小腿靠近足背（或脚掌踩竖直墙面保持极限足背屈）",
+            "image": "27_下身肌肉拉伸/04_腓肠肌_比目鱼肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/06_臀腿后侧与小腿.png",
+            "29_关节活动的肌肉_图示版/10_足跖屈_踝屈.png",
+            "29_关节活动的肌肉_图示版/12_膝屈.png"
+          ]
+        },
+        {
+          "id": "soleus",
+          "name": "比目鱼肌",
+          "origin": "胫骨腓骨后方",
+          "insertion": "跟骨",
+          "joint_actions": [
+            {
+              "action": "足跖屈（踝屈）",
+              "role": "主",
+              "description": "未跨膝关节，仅做足跖屈"
+            }
+          ],
+          "recommended_exercises": [
+            {
+              "name": "器械提踵 / 哑铃提踵 / 杠铃提踵",
+              "pattern": "足跖屈",
+              "type": "单关节"
+            }
+          ],
+          "stretch": {
+            "shorten": "足背伸（绷脚背）",
+            "lengthen": "足背屈（勾脚背）",
+            "cue": "同小腿后侧扶墙/踩墙足背屈拉伸，后脚微屈膝更能偏向比目鱼肌",
+            "image": "27_下身肌肉拉伸/04_腓肠肌_比目鱼肌.png"
+          },
+          "images": [
+            "30_肌肉的关节活动_图示版/06_臀腿后侧与小腿.png",
+            "29_关节活动的肌肉_图示版/10_足跖屈_踝屈.png"
+          ]
+        }
+      ]
+    }
+  ],
+  "joint_actions": [
+    {
+      "id": "shoulder_flexion",
+      "joint": "肩关节",
+      "action": "肩屈",
+      "description": "大臂在矢状面从后往前的运动",
+      "muscles": [
+        "肩前束",
+        "上胸",
+        "肱二头肌"
+      ],
+      "exercises": [
+        "前平举（肩屈）",
+        "窄距推胸（肩屈+肘伸）",
+        "窄距推举（肩屈+肘伸）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/01_肩屈.png"
+    },
+    {
+      "id": "shoulder_extension",
+      "joint": "肩关节",
+      "action": "肩伸",
+      "description": "大臂在矢状面从前往后的运动",
+      "muscles": [
+        "背阔肌",
+        "大圆肌",
+        "肩后束",
+        "肱三头肌长头（不能过伸）",
+        "下胸（不能过伸）"
+      ],
+      "exercises": [
+        "仰卧上拉（肩伸）",
+        "直臂划船/直臂下压（肩伸）",
+        "哑铃俯身划船（肩伸+肘屈）",
+        "窄握划船（肩伸+肘屈）",
+        "窄握下拉（肩伸+肘屈）",
+        "窄握引体（肩伸+肘屈）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/02_肩伸.png"
+    },
+    {
+      "id": "shoulder_adduction",
+      "joint": "肩关节",
+      "action": "肩内收",
+      "description": "大臂在冠状面从外往内的运动",
+      "muscles": [
+        "背阔肌",
+        "大圆肌",
+        "下中胸（30-180°偏下胸，0-30°偏中胸）"
+      ],
+      "exercises": [
+        "龙门架下夹胸（肩内收）",
+        "宽握下拉（肩内收+肘屈）",
+        "宽握引体（肩内收+肘屈）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/03_肩内收.png"
+    },
+    {
+      "id": "shoulder_abduction",
+      "joint": "肩关节",
+      "action": "肩外展",
+      "description": "大臂在冠状面从内往外的运动",
+      "muscles": [
+        "肩中束",
+        "冈上肌",
+        "肱二头肌长头（大臂充分外旋时参与）"
+      ],
+      "exercises": [
+        "侧平举（肩外展）",
+        "提拉（肩外展+肘屈）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/04_肩外展.png"
+    },
+    {
+      "id": "shoulder_horizontal_adduction",
+      "joint": "肩关节",
+      "action": "肩水平内收",
+      "description": "大臂在水平面从外往内的运动",
+      "muscles": [
+        "上胸中胸",
+        "肩前束"
+      ],
+      "exercises": [
+        "水平夹胸类：蝴蝶机夹胸/龙门架水平夹/哑铃飞鸟（肩水平内收）",
+        "开肘推胸类：器械/杠铃/上斜推胸（肩水平内收+肘伸）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/05_肩水平内收.png"
+    },
+    {
+      "id": "shoulder_horizontal_abduction",
+      "joint": "肩关节",
+      "action": "肩水平外展",
+      "description": "大臂在水平面从内往外的运动",
+      "muscles": [
+        "肩后束",
+        "冈下肌（上部）"
+      ],
+      "exercises": [
+        "反向飞鸟类：蝴蝶机/龙门架/哑铃俯身反向飞鸟（肩水平外展）",
+        "开肘划船类：器械/绳索/杠铃水平开肘划船（肩水平外展+肘屈）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/06_肩水平外展.png"
+    },
+    {
+      "id": "elbow_flexion",
+      "joint": "肘关节",
+      "action": "肘屈",
+      "description": "肘关节从打直变为折叠的运动",
+      "muscles": [
+        "肱二头肌",
+        "肱肌",
+        "肱桡肌"
+      ],
+      "exercises": [
+        "弯举类（肘屈）",
+        "划船/下拉类（肩关节活动+肘屈）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/07_肘屈.png"
+    },
+    {
+      "id": "elbow_extension",
+      "joint": "肘关节",
+      "action": "肘伸",
+      "description": "肘关节从折叠变为打直的运动",
+      "muscles": [
+        "肱三头肌（外侧头、长头、内侧头）"
+      ],
+      "exercises": [
+        "臂屈伸类（肘伸）",
+        "推胸/推举类（肩关节活动+肘伸）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/08_肘伸.png"
+    },
+    {
+      "id": "hip_extension",
+      "joint": "髋关节",
+      "action": "髋伸",
+      "description": "大腿相对于躯干从前往后的运动（大腿和躯干夹角变大）",
+      "muscles": [
+        "臀大肌",
+        "腘绳肌（股二短头除外）"
+      ],
+      "exercises": [
+        "后踢（髋伸）",
+        "硬拉（髋伸+膝伸）",
+        "臀冲（髋伸+膝伸轻微）",
+        "深蹲（膝伸+髋伸）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/09_髋伸.png"
+    },
+    {
+      "id": "plantar_flexion",
+      "joint": "踝关节",
+      "action": "足跖屈（踝屈）",
+      "description": "足底向小腿靠近的运动（即绷脚尖）",
+      "muscles": [
+        "腓肠肌",
+        "比目鱼肌"
+      ],
+      "exercises": [
+        "器械提踵（足跖屈）",
+        "哑铃提踵（足跖屈）",
+        "杠铃提踵（足跖屈）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/10_足跖屈_踝屈.png"
+    },
+    {
+      "id": "knee_extension",
+      "joint": "膝关节",
+      "action": "膝伸",
+      "description": "膝关节从折叠变为打直的运动",
+      "muscles": [
+        "股四头肌（股内侧肌+股中间肌+股外侧肌+股直肌）"
+      ],
+      "exercises": [
+        "腿屈伸（膝伸）",
+        "深蹲（膝伸+髋伸）",
+        "倒蹬机（膝伸+髋伸）",
+        "哈克机（膝伸+髋伸）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/11_膝伸.png"
+    },
+    {
+      "id": "knee_flexion",
+      "joint": "膝关节",
+      "action": "膝屈",
+      "description": "膝关节从打直变为折叠的运动",
+      "muscles": [
+        "腘绳肌",
+        "腓肠肌"
+      ],
+      "exercises": [
+        "腿弯举（伸髋位）（膝屈）",
+        "腿弯举（屈髋位）（膝屈）",
+        "北欧挺（膝屈）"
+      ],
+      "image": "29_关节活动的肌肉_图示版/12_膝屈.png"
+    }
+  ]
+}

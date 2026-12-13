@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="交互式健身解剖与动作图谱：点击人体查看 6 大肌群、23 个亚肌群的起止点、关节活动、推荐训练动作与科学拉伸。" />
+    <title>健身解剖与动作图谱</title>
+    <script>
+      try {
+        var t = localStorage.getItem('atlas-theme')
+        document.documentElement.classList.toggle('dark', t ? t === 'dark' : true)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

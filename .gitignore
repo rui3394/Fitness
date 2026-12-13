@@ -1,0 +1,15 @@
+# 原始 Excel（55 MB，不进入前端工程与仓库）
+/健身Excel超级套表.xlsx
+*.xlsx
+
+# 依赖与构建产物
+node_modules/
+dist/
+.vite/
+*.local
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

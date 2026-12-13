@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --raised: #f1efe9;
+  --overlay: #e7e3d9;
+  --line: #e2ddd1;
+  --ink: #1c1b19;
+  --muted: #6b6862;
+  --silhouette: #e6e2d8;
+  --body-stroke: #c9c3b5;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f1012;
+  --surface: #17181c;
+  --raised: #202227;
+  --overlay: #2a2d34;
+  --line: #2c2f37;
+  --ink: #f1efe9;
+  --muted: #a3a6af;
+  --silhouette: #26282e;
+  --body-stroke: #3a3d46;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply text-ink antialiased;
+  background-color: var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
+@layer components {
+  .lb-btn {
+    @apply rounded-md border border-white/15 bg-white/10 px-2.5 py-1 text-white transition hover:bg-white/25;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-1.5 text-sm text-ink transition hover:border-zinc-400 active:scale-95;
+  }
+  .btn-active {
+    @apply border-amber-400/70 bg-amber-400/15 text-amber-500 dark:text-amber-300;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* 图片骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, var(--raised) 25%, var(--overlay) 50%, var(--raised) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* 人体图路径 */
+.muscle-path {
+  cursor: pointer;
+  transition: fill-opacity 220ms ease, fill 220ms ease, stroke 220ms ease;
+  outline: none;
+}
+.muscle-path:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 0.45;
+}
+.hotspot-label {
+  cursor: pointer;
+  user-select: none;
+}
