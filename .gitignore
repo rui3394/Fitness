@@ -16,3 +16,4 @@ Thumbs.db
 
 # ZCode 站点部署暂存目录
 .zcode-site/
+.zcode-site.json
